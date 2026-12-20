@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: zygy-voice-ai
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: EXT_PATH
+        value: "8"
+      - key: TEXT_MODEL
+        value: "gemini-3.6-flash"
+      - key: TTS_MODEL
+        value: "gemini-3.8-flash-tts"
+      - key: EXTENSIONS
+        value: "[{\"p\":\"8\",\"m\":\"3\",\"g\":\"שלום אני זמיר דבר איתי על כל נושא במוזיקה ובסיום הקש סולמית\",\"x\":\"\"}]"
+      - key: MAX_WORDS
+        value: "75"
+      - key: EXTRA_INSTRUCTION
+        value: "אתה בן שיח לדבר על כל נושא של מוזיקה יהודית וחסידית, שמך הוא זמיר, מה שלא מתאים תגיד לו שאתה לא יכול לדבר איתו על זה, אסור לך לדבר על נושא אחר. אתה נמצא בקו \"מיוזיק פלוס\" תיחצן את הקו הזה בטירוף!!!"
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: GEMINI_TTS_KEYS
+        sync: false
+      - key: YEMOT_TOKEN
+        sync: false
